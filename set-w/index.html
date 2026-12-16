@@ -50,7 +50,7 @@ main{max-width:1040px;margin:auto;padding:18px 16px 180px;display:grid;gap:16px;
 .q.ok .mk::after,.g.ok .mk::after{content:"✓";color:var(--ok)}
 .q.no .mk::after,.g.no .mk::after{content:"✗";color:var(--bad)}
 .fix{display:none;position:absolute;right:20px;top:-9px;background:var(--bad);color:#fff;border-radius:8px;padding:0 6px;font-size:14px;line-height:20px;font-weight:700}
-.show .no .fix{display:inline}
+.no .fix{display:inline}
 .mis .qs{grid-template-columns:1fr}.mul .qs{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 table.grid{border-collapse:collapse;margin:auto}
 .grid th{min-width:56px;width:84px;height:52px;font-size:22px;background:var(--sap);color:#fff;border:2px solid var(--card)}
@@ -90,7 +90,6 @@ dialog h3{margin:0 0 6px;font-size:22px}
 
 <div class="bar"><div class="bw">
 <div class="prog" id="pg">0 answered</div>
-<button class="alt" id="ans" hidden>Show answers</button>
 <button class="alt" id="retry" hidden>Retry wrong ones</button>
 <button class="alt" id="fresh" hidden>Start again</button>
 <button class="go" id="done">I'm finished!</button>
@@ -106,7 +105,7 @@ dialog h3{margin:0 0 6px;font-size:22px}
 
 <script>
 {
-const D=[{"t": "Add", "k": "add", "q": [["58 + 47", 284], ["69 + 45", 190], ["26 + 43", 454], ["39 + 17", 338], ["77 + 44", 885], ["61 + 56", 778]]}, {"t": "Take away", "k": "sub", "q": [["50 − 39", 981], ["56 − 26", 897], ["48 − 27", 27], ["93 − 62", 931], ["80 − 35", 967], ["84 − 68", 44]]}, {"t": "Share", "k": "div", "q": [["56 ÷ 7", 139], ["36 ÷ 9", 238], ["48 ÷ 6", 518], ["72 ÷ 8", 622], ["44 ÷ 11", 720], ["63 ÷ 9", 826]]}, {"t": "Times", "k": "mul", "q": [["6 × 9", 152], ["9 × 4", 237], ["7 × 8", 370], ["8 × 6", 259], ["12 × 3", 556], ["7 × 7", 466], ["4 × 8", 931], ["11 × 6", 862], ["9 × 7", 171], ["6 × 12", 77]]}, {"t": "Missing number", "k": "mis", "q": [["☐ × 7 = 42", 147], ["8 × ☐ = 64", 46], ["36 ÷ ☐ = 4", 166], ["☐ ÷ 6 = 9", 314]]}, {"t": "Times grid", "k": "grid", "q": [["3 × 4", 960], ["3 × 7", 75], ["3 × 9", 596], ["6 × 4", 696], ["6 × 7", 405], ["6 × 9", 520], ["8 × 4", 1013], ["8 × 7", 143], ["8 × 9", 269]]}],CHECK=1431532743,ROWS=[3, 6, 8],COLS=[4, 7, 9],KEY="dd-sapphire-W";
+const D=[{"t": "Add", "k": "add", "q": [["58 + 47", 492], ["69 + 45", 398], ["26 + 43", 250], ["39 + 17", 134], ["77 + 44", 920], ["61 + 56", 813]]}, {"t": "Take away", "k": "sub", "q": [["50 − 39", 604], ["56 − 26", 520], ["48 − 27", 581], ["93 − 62", 488], ["80 − 35", 844], ["84 − 68", 918]]}, {"t": "Share", "k": "div", "q": [["56 ÷ 7", 601], ["36 ÷ 9", 700], ["48 ÷ 6", 395], ["72 ÷ 8", 499], ["44 ÷ 11", 185], ["63 ÷ 9", 291]]}, {"t": "Times", "k": "mul", "q": [["6 × 9", 1026], ["9 × 4", 114], ["7 × 8", 698], ["8 × 6", 587], ["12 × 3", 472], ["7 × 7", 382], ["4 × 8", 89], ["11 × 6", 1017], ["9 × 7", 911], ["6 × 12", 817]]}, {"t": "Missing number", "k": "mis", "q": [["☐ × 7 = 42", 821], ["8 × ☐ = 64", 720], ["36 ÷ ☐ = 4", 494], ["☐ ÷ 6 = 9", 642]]}, {"t": "Times grid", "k": "grid", "q": [["3 × 4", 703], ["3 × 7", 815], ["3 × 9", 924], ["6 × 4", 27], ["6 × 7", 148], ["6 × 9", 263], ["8 × 4", 690], ["8 × 7", 817], ["8 × 9", 831]]}],CHECK=1150641037,ROWS=[3, 6, 8],COLS=[4, 7, 9],KEY="dd-sapphire-W";
 const $=i=>document.getElementById(i);
 const fnv=s=>{let h=0x811c9dc5;for(const c of new TextEncoder().encode(s)){h^=c;h=Math.imul(h,0x01000193)>>>0}return h};
 let S={v:{},nm:"",t0:0,t1:0,marked:false,show:false},pin="",N=0;
@@ -149,14 +148,13 @@ function mark(){
   $("tm").textContent=S.t0?`Time taken: ${m} min ${sx} s`:"";
   $("ss").innerHTML=per.map(x=>`<span>${x}</span>`).join("");
   $("res").classList.add("on");$("sheet").classList.toggle("show",S.show);
-  ["ans","retry","fresh"].forEach(x=>$(x).hidden=false);$("done").hidden=true;
-  $("ans").textContent=S.show?"Hide answers":"Show answers";
-  prog();window.scrollTo({top:0,behavior:"smooth"});
+  ["retry","fresh"].forEach(x=>$(x).hidden=false);$("done").hidden=true;
+    prog();window.scrollTo({top:0,behavior:"smooth"});
 }
 function unmark(){
   boxes.forEach(b=>b.readOnly=false);document.querySelectorAll(".ok,.no").forEach(e=>e.classList.remove("ok","no"));
   D.forEach((s,k)=>$("h"+k).textContent="");$("res").classList.remove("on");$("sheet").classList.remove("show");
-  ["ans","retry","fresh"].forEach(x=>$(x).hidden=true);$("done").hidden=false;S.marked=false;S.show=false;pin="";save();prog();snap();
+  ["retry","fresh"].forEach(x=>$(x).hidden=true);$("done").hidden=false;S.marked=false;S.show=false;pin="";save();prog();snap();
 }
 $("done").onclick=()=>{$("er").textContent="";$("pin").value="";try{$("dlg").showModal()}catch(e){$("dlg").setAttribute("open","")}$("pin").focus()};
 $("cx").onclick=()=>$("dlg").close();
@@ -165,7 +163,6 @@ $("pf").addEventListener("submit",e=>{
   if(fnv(p+":check")!==CHECK){$("er").textContent="That PIN isn't right.";$("pin").value="";const f=$("pf");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");return}
   pin=p;$("dlg").close();if(!S.t1)S.t1=Date.now();S.marked=true;save();mark();snap();
 });
-$("ans").onclick=()=>{S.show=!S.show;$("sheet").classList.toggle("show",S.show);$("ans").textContent=S.show?"Hide answers":"Show answers";save()};
 $("retry").onclick=()=>{document.querySelectorAll(".no .box").forEach(b=>{b.value="";S.v[b.id]=""});S.t1=0;unmark();boxes.find(b=>!b.value)?.focus()};
 $("fresh").onclick=()=>{boxes.forEach(b=>b.value="");S.v={};S.t0=0;S.t1=0;unmark()};
 

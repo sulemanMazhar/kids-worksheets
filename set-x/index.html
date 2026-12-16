@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diamond Dash Sapphire Set X</title>
+<meta name="claude:search" content="A one-page online maths worksheet for a seven-year-old, themed as a sapphire gem hunt. The child types answers to adding, taking away, times tables, sharing, missing-number and times-grid questions, then a grown-up enters a PIN to mark it with ticks, a score and time taken. Works like a printable worksheet that marks itself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3ff,#0b1430);--card:light-dark(#fff,#13204a);--ink:light-dark(#0e1a3d,#e8eeff);--mut:light-dark(#4a5677,#a9b6dc);--sap:#1543b8;--deep:#0a2472;--gem:#3fa9ff;--ok:#1b8a4a;--bad:#d23b3b;--gold:#f5b400;--line:light-dark(#c9d5f2,#2b3d78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Andika,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:46px;padding:0 16px;font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(160deg,var(--deep),var(--sap));color:#fff;padding:22px 16px 26px}
+.hw{max-width:980px;margin:auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:clamp(28px,6vw,44px);line-height:1.05}
+header p{margin:4px 0 0;color:#cfe0ff}
+.who{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.who label{display:flex;flex-direction:column;font-size:14px;color:#cfe0ff}
+.who input{font:inherit;font-size:18px;border:0;border-radius:10px;padding:8px 10px;width:150px;color:#0e1a3d;background:#fff}
+</style>
+<header><div class="hw">
+<svg width="64" height="56" viewBox="0 0 64 56" aria-hidden="true"><polygon points="14,2 50,2 62,18 32,54 2,18" fill="#3fa9ff" stroke="#fff" stroke-width="2.5"/><polygon points="14,2 24,18 32,2 40,18 50,2" fill="#8fd0ff"/><polyline points="2,18 62,18" stroke="#fff" stroke-width="2"/><polyline points="24,18 32,54 40,18" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
+<div><h1>Diamond Dash · Sapphire</h1><p>Set X · one sheet · type each answer in the box</p></div>
+<div class="who"><label>Name<input id="nm" autocomplete="off"></label><label>Date<input id="dt" readonly></label></div>
+</div></header>
+
+<style>
+main{max-width:1040px;margin:auto;padding:18px 16px 180px;display:grid;gap:16px;grid-auto-flow:dense}
+@media(min-width:640px){main{grid-template-columns:1fr 1fr}.mul{grid-column:span 2}.grid-s{grid-column:1/-1}}
+@media(min-width:960px){main{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sec{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.sec h2{margin:0 0 10px;font-size:21px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sec h2 small{font-size:15px;color:var(--mut)}
+.qs{display:grid;gap:10px 18px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.q{position:relative;display:flex;align-items:center;gap:8px;font-size:21px;white-space:nowrap}
+.q .tx{flex:1;text-align:right}
+.box{width:72px;height:48px;font:inherit;font-size:22px;font-weight:700;text-align:center;border:2px solid var(--line);border-radius:10px;background:light-dark(#f7f9ff,#0e1838);color:var(--ink)}
+.q.ok .box,.g.ok .box{border-color:var(--ok);background:light-dark(#e3f6ea,#0f3a24)}
+.q.no .box,.g.no .box{border-color:var(--bad);background:light-dark(#fde8e8,#4a1414)}
+.mk{width:22px;font-size:20px;font-weight:700}
+.q.ok .mk::after,.g.ok .mk::after{content:"✓";color:var(--ok)}
+.q.no .mk::after,.g.no .mk::after{content:"✗";color:var(--bad)}
+.fix{display:none;position:absolute;right:20px;top:-9px;background:var(--bad);color:#fff;border-radius:8px;padding:0 6px;font-size:14px;line-height:20px;font-weight:700}
+.no .fix{display:inline}
+.mis .qs{grid-template-columns:1fr}.mul .qs{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+table.grid{border-collapse:collapse;margin:auto}
+.grid th{min-width:56px;width:84px;height:52px;font-size:22px;background:var(--sap);color:#fff;border:2px solid var(--card)}
+.grid th:first-child{background:var(--gold);color:#0e1a3d}
+.grid td{padding:4px;text-align:center;position:relative}
+.grid td .box{width:76px}
+.grid td .mk{position:absolute;right:-4px;bottom:-2px;font-size:16px}
+.grid td .fix{right:-2px;top:-6px}
+.tip{font-size:15px;color:var(--mut);margin:10px 0 0}
+</style>
+<section class="res" id="res"><div class="rc">
+<div><div class="big" id="sc"></div><div class="stars" id="st"></div></div>
+<div><div id="tm" style="font-size:18px"></div><div class="secs" id="ss"></div></div>
+</div></section>
+<main id="sheet"></main>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bw{max-width:980px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.prog{flex:1;color:var(--mut);font-size:16px}
+.go{background:var(--sap);color:#fff}
+.alt{background:light-dark(#e2e9fb,#22336b);color:var(--ink)}
+.res{max-width:980px;margin:16px auto 0;padding:0 16px;display:none}
+.res.on{display:block}
+.rc{background:linear-gradient(160deg,var(--deep),var(--sap));color:#fff;border-radius:18px;padding:18px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.big{font-size:48px;font-weight:700;line-height:1}
+.stars{font-size:30px;color:var(--gold);letter-spacing:4px}
+.secs{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:15px;color:#d7e4ff}
+dialog{border:0;border-radius:20px;padding:22px;max-width:340px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0a1a4ccc}
+dialog h3{margin:0 0 6px;font-size:22px}
+.pin{font:inherit;font-size:30px;letter-spacing:12px;text-align:center;width:100%;padding:10px;border:2px solid var(--line);border-radius:12px;margin:10px 0;background:var(--bg);color:var(--ink)}
+.err{color:var(--bad);min-height:24px;font-size:15px;margin:0}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+</style>
+
+<div class="bar"><div class="bw">
+<div class="prog" id="pg">0 answered</div>
+<button class="alt" id="retry" hidden>Retry wrong ones</button>
+<button class="alt" id="fresh" hidden>Start again</button>
+<button class="go" id="done">I'm finished!</button>
+</div></div>
+
+<dialog id="dlg"><form id="pf" method="dialog">
+<h3>Grown-up check</h3>
+<p style="margin:0;color:var(--mut)">Enter the PIN to mark this sheet.</p>
+<input class="pin" id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN">
+<p class="err" id="er"></p>
+<div class="row"><button type="button" class="alt" id="cx">Back</button><button class="go" type="submit">Mark it</button></div>
+</form></dialog>
+
+<script>
+{
+const D=[{"t": "Add", "k": "add", "q": [["39 + 63", 489], ["34 + 58", 376], ["51 + 59", 291], ["85 + 77", 240], ["79 + 73", 951], ["45 + 49", 790], ["49 + 39", 681], ["81 + 29", 600]]}, {"t": "Take away", "k": "sub", "q": [["63 − 19", 604], ["60 − 15", 502], ["50 − 26", 823], ["70 − 43", 929], ["92 − 26", 659], ["63 − 48", 711], ["52 − 36", 403], ["90 − 75", 505]]}, {"t": "Share", "k": "div", "q": [["84 ÷ 7", 193], ["54 ÷ 9", 290], ["96 ÷ 8", 984], ["42 ÷ 6", 85], ["132 ÷ 11", 654], ["108 ÷ 12", 548]]}, {"t": "Times", "k": "mul", "q": [["7 × 6", 478], ["12 × 7", 417], ["8 × 9", 129], ["6 × 8", 999], ["9 × 12", 956], ["7 × 4", 773], ["11 × 8", 903], ["8 × 8", 776], ["12 × 6", 557], ["9 × 6", 642]]}, {"t": "Missing number", "k": "mis", "q": [["☐ × 9 = 63", 698], ["6 × ☐ = 72", 806], ["☐ × 8 = 56", 904], ["81 ÷ ☐ = 9", 12], ["☐ ÷ 7 = 8", 162], ["48 ÷ ☐ = 4", 221]]}, {"t": "Times grid", "k": "grid", "q": [["4 × 6", 682], ["4 × 8", 793], ["4 × 12", 807], ["6 × 6", 692], ["6 × 8", 1013], ["6 × 12", 934], ["7 × 6", 389], ["7 × 8", 300], ["7 × 12", 637], ["9 × 6", 504], ["9 × 8", 1004], ["9 × 12", 937]]}],CHECK=1150641037,ROWS=[4, 6, 7, 9],COLS=[6, 8, 12],KEY="dd-sapphire-X";
+const $=i=>document.getElementById(i);
+const fnv=s=>{let h=0x811c9dc5;for(const c of new TextEncoder().encode(s)){h^=c;h=Math.imul(h,0x01000193)>>>0}return h};
+let S={v:{},nm:"",t0:0,t1:0,marked:false,show:false},pin="",N=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const d=new Date();$("dt").value=d.toLocaleDateString("en-GB");
+
+let id=0,html="";
+for(const s of D){
+  const n0=id;
+  if(s.k==="grid"){
+    let t=`<table class="grid"><tr><th>×</th>${COLS.map(c=>`<th>${c}</th>`).join("")}</tr>`;
+    ROWS.forEach(r=>{t+=`<tr><th>${r}</th>`;COLS.forEach(()=>{t+=`<td class="g" id="w${id}"><input class="box" id="a${id}" inputmode="numeric" autocomplete="off" aria-label="${s.q[id-n0][0]}"><span class="mk"></span><span class="fix" id="f${id}"></span></td>`;id++});t+="</tr>"});
+    html+=`<section class="sec grid-s"><h2>${s.t}<small id="h${D.indexOf(s)}"></small></h2>${t}</table><p class="tip">Times the row number by the column number.</p></section>`;
+  }else{
+    const qs=s.q.map(([q])=>{
+      const box=`<input class="box" id="a${id}" inputmode="numeric" autocomplete="off" aria-label="${q}">`;
+      const body=s.k==="mis"?`<span class="tx" style="text-align:left">${q.replace("☐",box)}</span>`:`<span class="tx">${q} =</span>${box}`;
+      return `<div class="q" id="w${id}">${body}<span class="mk"></span><span class="fix" id="f${id++}"></span></div>`}).join("");
+    html+=`<section class="sec ${s.k}"><h2>${s.t}<small id="h${D.indexOf(s)}"></small></h2><div class="qs">${qs}</div></section>`;
+  }
+}
+N=id;$("sheet").innerHTML=html;
+
+const prog=()=>{const n=Object.values(S.v).filter(x=>x!=="").length;$("pg").textContent=S.marked?"Marked":`${n} of ${N} answered`};
+const boxes=[...document.querySelectorAll(".box")];
+boxes.forEach((b,i)=>{
+  b.addEventListener("input",()=>{b.value=b.value.replace(/\D/g,"").slice(0,3);if(!S.t0)S.t0=Date.now();S.v[b.id]=b.value;save();prog();snap()});
+  b.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();boxes[i+1]?.focus()}});
+});
+$("nm").addEventListener("input",e=>{S.nm=e.target.value;save();snap()});
+
+const answers=()=>{const a=[];let i=0;for(const s of D)for(const q of s.q){a.push(q[1]-fnv(`${pin}:${i}`)%997);i++}return a};
+function mark(){
+  const a=answers();let tot=0;const per=[];let i=0;
+  D.forEach((s,k)=>{let c=0;s.q.forEach(()=>{const v=$("a"+i).value,ok=v!==""&&+v===a[i];$("w"+i).className=$("w"+i).className.replace(/ ?(ok|no)/g,"")+(ok?" ok":" no");$("f"+i).textContent=a[i];if(ok)c++;i++});tot+=c;per.push(`${s.t} ${c}/${s.q.length}`);$("h"+k).textContent=`${c}/${s.q.length}`});
+  boxes.forEach(b=>b.readOnly=true);
+  $("sc").textContent=`${tot} / ${N}`;
+  const p=tot/N;$("st").textContent="★".repeat(p>=.95?3:p>=.8?2:p>=.6?1:0)+"☆".repeat(3-(p>=.95?3:p>=.8?2:p>=.6?1:0));
+  const ms=(S.t1||Date.now())-(S.t0||Date.now()),m=Math.floor(ms/60000),sx=Math.round(ms/1000)%60;
+  $("tm").textContent=S.t0?`Time taken: ${m} min ${sx} s`:"";
+  $("ss").innerHTML=per.map(x=>`<span>${x}</span>`).join("");
+  $("res").classList.add("on");$("sheet").classList.toggle("show",S.show);
+  ["retry","fresh"].forEach(x=>$(x).hidden=false);$("done").hidden=true;
+    prog();window.scrollTo({top:0,behavior:"smooth"});
+}
+function unmark(){
+  boxes.forEach(b=>b.readOnly=false);document.querySelectorAll(".ok,.no").forEach(e=>e.classList.remove("ok","no"));
+  D.forEach((s,k)=>$("h"+k).textContent="");$("res").classList.remove("on");$("sheet").classList.remove("show");
+  ["retry","fresh"].forEach(x=>$(x).hidden=true);$("done").hidden=false;S.marked=false;S.show=false;pin="";save();prog();snap();
+}
+$("done").onclick=()=>{$("er").textContent="";$("pin").value="";try{$("dlg").showModal()}catch(e){$("dlg").setAttribute("open","")}$("pin").focus()};
+$("cx").onclick=()=>$("dlg").close();
+$("pf").addEventListener("submit",e=>{
+  e.preventDefault();const p=$("pin").value;
+  if(fnv(p+":check")!==CHECK){$("er").textContent="That PIN isn't right.";$("pin").value="";const f=$("pf");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");return}
+  pin=p;$("dlg").close();if(!S.t1)S.t1=Date.now();S.marked=true;save();mark();snap();
+});
+$("retry").onclick=()=>{document.querySelectorAll(".no .box").forEach(b=>{b.value="";S.v[b.id]=""});S.t1=0;unmark();boxes.find(b=>!b.value)?.focus()};
+$("fresh").onclick=()=>{boxes.forEach(b=>b.value="");S.v={};S.t0=0;S.t1=0;unmark()};
+
+const snap=()=>window.claude?.hot?.snapshot?.(()=>({S}));
+function start(h){
+  let st=h?.S;if(!st){try{st=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}}
+  if(st){S=Object.assign(S,st);for(const[k,v]of Object.entries(S.v))if($(k))$(k).value=v;$("nm").value=S.nm||"";if(S.marked){S.marked=false;S.show=false}}
+  prog();snap();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
