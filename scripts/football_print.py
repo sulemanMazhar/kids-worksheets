@@ -15,10 +15,14 @@ GRN, DGRN, INK, MUT, LINE, RED, WOOD = (HexColor(x) for x in
     ("#2e7d32", "#1b5e20", "#222222", "#6b7280", "#c5d6c6", "#c62828", "#e6c07b"))
 
 letter, out = sys.argv[1], sys.argv[2]
-WORDS = ["kick", "team", "play", "score"]
-COUNTS = [("football", 6), ("cball", 4), ("bat", 7)]
-SENTENCE = "We kick the ball."
-DRAW = "Draw your team scoring a goal."
+SETS = {
+ "P": dict(words=["kick", "team", "play", "score"], counts=[("football", 6), ("cball", 4), ("bat", 7)],
+           sentence="We kick the ball.", draw="Draw your team scoring a goal."),
+ "Q": dict(words=["boot", "cup", "stump", "throw"], counts=[("cup", 5), ("football", 8), ("cball", 3)],
+           sentence="I won a cup.", draw="Draw yourself holding a big cup."),
+}
+S = SETS[letter]
+WORDS, COUNTS, SENTENCE, DRAW = S["words"], S["counts"], S["sentence"], S["draw"]
 
 W, H = A4; M = 30
 c = canvas.Canvas(out, pagesize=A4); c.setTitle(f"Football and Cricket Set {letter}")
@@ -72,6 +76,22 @@ def person(x, y, col):
     c.setFillColor(col); c.roundRect(x - 6, y - 4, 12, 11, 2, fill=1)
     c.line(x - 3, y - 4, x - 4, y - 14); c.line(x + 3, y - 4, x + 4, y - 14)
 
+@iso
+def boot(x, y, s=1):
+    c.translate(x, y); c.scale(s, s); c.setStrokeColor(INK); c.setLineWidth(1.5); c.setFillColor(HexColor("#212121"))
+    p = c.beginPath(); p.moveTo(-14, 16); p.lineTo(-2, 16); p.lineTo(-2, 2); p.curveTo(8, 2, 20, -2, 20, -8)
+    p.lineTo(20, -12); p.lineTo(-14, -12); p.close(); c.drawPath(p, fill=1, stroke=1)
+    c.setFillColor(white)
+    for k in range(3): c.circle(-8 + k * 9, -15, 2, fill=1)
+
+@iso
+def cup(x, y, s=1):
+    c.translate(x, y); c.scale(s, s); c.setStrokeColor(INK); c.setLineWidth(1.5); c.setFillColor(HexColor("#ffca28"))
+    p = c.beginPath(); p.moveTo(-12, 14); p.lineTo(12, 14); p.curveTo(12, 0, 6, -4, 2, -5); p.lineTo(2, -10)
+    p.lineTo(8, -14); p.lineTo(-8, -14); p.lineTo(-2, -10); p.lineTo(-2, -5); p.curveTo(-6, -4, -12, 0, -12, 14); p.close()
+    c.drawPath(p, fill=1, stroke=1)
+    c.arc(-20, 0, -8, 12, 90, 180); c.arc(8, 0, 20, 12, -90, 180)
+
 def team(x, y):
     for dx, col in ((-16, GRN), (0, HexColor("#1565c0")), (16, GRN)): person(x + dx, y - 2, col)
 
@@ -79,7 +99,10 @@ def boot_kick(x, y):
     football(x + 10, y, 12); person(x - 12, y - 2, GRN)
 
 ICON = {"kick": boot_kick, "team": team, "play": lambda x, y: (bat(x - 6, y), cball(x + 14, y - 8, 8)), "score": goal}
-DRAWERS = {"football": lambda x, y: football(x, y, 13), "cball": lambda x, y: cball(x, y, 12), "bat": lambda x, y: bat(x, y)}
+ICON.update({"boot": lambda x, y: boot(x, y), "cup": lambda x, y: cup(x, y), "stump": lambda x, y: stumps(x, y),
+             "throw": lambda x, y: (person(x - 10, y - 2, GRN), cball(x + 14, y + 10, 8))})
+DRAWERS = {"football": lambda x, y: football(x, y, 13), "cball": lambda x, y: cball(x, y, 12), "bat": lambda x, y: bat(x, y),
+           "cup": lambda x, y: cup(x, y, .72)}
 
 # header
 c.setFillColor(GRN); c.rect(0, H - 72, W, 72, fill=1, stroke=0)
@@ -120,13 +143,13 @@ for i, w in enumerate(WORDS):
     c.setStrokeColor(LINE); c.setLineWidth(1); c.line(M + 290, base - 6, M + 290, base + 34)
 
 # 2. count
-top = top - h1 - 10; h2 = 150; panel(top, h2); title(top - 22, "Count and write the number")
+top = top - h1 - 10; h2 = 176; panel(top, h2); title(top - 22, "Count and write the number")
 colw = (W - 2 * M) / 3
 for k, (kind, n) in enumerate(COUNTS):
     x0 = M + k * colw + 14
     for j in range(n):
         DRAWERS[kind](x0 + 18 + (j % 4) * 34, top - 52 - (j // 4) * 40)
-    c.setStrokeColor(INK); c.setLineWidth(1.3); c.roundRect(x0 + colw - 72, top - 132, 44, 40, 6)
+    c.setStrokeColor(INK); c.setLineWidth(1.3); c.roundRect(x0 + colw / 2 - 36, top - 164, 48, 42, 6)
 
 # 3. sentence
 top = top - h2 - 10; h3 = 122; panel(top, h3); title(top - 22, "Trace the sentence, then write it")

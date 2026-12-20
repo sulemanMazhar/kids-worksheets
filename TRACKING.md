@@ -10,11 +10,12 @@ One row per set. Fill in the result once a sheet is marked.
 | Sapphire Z | 7-year-old | Printable PDF, 1 page | 2026-12-20 | Column + and − (carry/borrow), ×, ÷, missing number, 4×3 grid | [PDF](printable/Sapphire_Set_Z.pdf) | |
 | Sapphire AA | 7-year-old | Printable PDF, 1 page | 2026-12-20 | Same as Z, new numbers | [PDF](printable/Sapphire_Set_AA.pdf) | |
 | Football & Cricket P | 5-year-old | Printable PDF, 1 page | 2026-12-20 | Trace/write 4 words, count to 7, trace a sentence, draw | [PDF](printable/Football_Cricket_Set_P.pdf) | |
+| Football & Cricket Q | 5-year-old | Printable PDF, 1 page | 2026-12-20 | Trace/write 4 words, count to 8, trace a sentence, draw | [PDF](printable/Football_Cricket_Set_Q.pdf) | |
 | Little Garden A | 2-year-old (girl) | Printable PDF, 1 page | 2026-12-20 | Follow dotted paths, colour a sun and heart, count 1–3, sticker/finger-dot circles | [PDF](printable/Little_Garden_Set_A.pdf) | |
 
 ## Level notes
 - 7-year-old: no remainders, no long multiplication yet; × and ÷ stay on times-table facts. Recent slips: carrying into the hundreds and borrowing from a zero.
-- 5-year-old words used so far (don't repeat): hit, pass, save, pitch, shot, dive, bowl, catch, ball, bat, run, goal, win, kit, six, net, kick, team, play, score.
+- 5-year-old words used so far (don't repeat): hit, pass, save, pitch, shot, dive, bowl, catch, ball, bat, run, goal, win, kit, six, net, kick, team, play, score, boot, cup, stump, throw.
 - Naming: the 7-year-old's sets run W, X, Y, Z, AA, AB… in one sequence across online and printable. The 5-year-old's Football & Cricket sets continue from P. The 2-year-old's Little Garden sets start at A.
 
 ## Answer keys (printable sets)
@@ -39,6 +40,11 @@ One row per set. Fill in the result once a sheet is marked.
 - Words: kick, team, play, score
 - Counting: footballs 6, cricket balls 4, bats 7
 - Sentence: "We kick the ball."
+
+### Football & Cricket Q
+- Words: boot, cup, stump, throw
+- Counting: cups 5, footballs 8, cricket balls 3
+- Sentence: "I won a cup."
 
 Online sets mark themselves with the PIN, so their answers aren't listed here.
 

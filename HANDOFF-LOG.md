@@ -15,3 +15,7 @@
 ## 2026-12-20 · Printable Little Garden A
 
 - Added a one-page printable sheet for the 2-year-old: `printable/Little_Garden_Set_A.pdf` (dotted paths, colour a sun and heart, count 1–3, sticker circles), its generator `scripts/garden_print.py`, a TRACKING.md row and a home-page link. Built by Claude.
+
+## 2026-12-20 · Printable Football & Cricket Q
+
+- Added `printable/Football_Cricket_Set_Q.pdf` for the 5-year-old (words boot, cup, stump, throw; counting; "I won a cup."; drawing). `scripts/football_print.py` now holds each set's content in a SETS table and puts the count boxes under the pictures. TRACKING.md and home page updated. Built by Claude.
