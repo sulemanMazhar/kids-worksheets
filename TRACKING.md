@@ -14,7 +14,7 @@ One row per set. Fill in the result once a sheet is marked.
 | Little Garden A | 2-year-old (girl) | Printable PDF, 1 page | 2026-12-20 | Follow dotted paths, colour a sun and heart, count 1–3, sticker/finger-dot circles | [PDF](printable/Little_Garden_Set_A.pdf) | |
 
 ## Level notes
-- 7-year-old: no remainders, no long multiplication yet; × and ÷ stay on times-table facts. Recent slips: carrying into the hundreds and borrowing from a zero.
+- 7-year-old: no remainders, no long multiplication yet; × and ÷ stay on times-table facts. Recent slips: carrying into the hundreds and borrowing from a zero. He does + and − in his head and doesn't use the column method, so lay future sums out in a line (not in columns).
 - 5-year-old words used so far (don't repeat): hit, pass, save, pitch, shot, dive, bowl, catch, ball, bat, run, goal, win, kit, six, net, kick, team, play, score, boot, cup, stump, throw.
 - Naming: the 7-year-old's sets run W, X, Y, Z, AA, AB… in one sequence across online and printable. The 5-year-old's Football & Cricket sets continue from P. The 2-year-old's Little Garden sets start at A.
 
