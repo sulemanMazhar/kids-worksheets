@@ -11,3 +11,7 @@
 - Added three one-page A4 printable PDFs in `printable/`: Sapphire Z and AA (7-year-old, 44 questions each, column-method + and − for carrying/borrowing practice) and Football & Cricket P (5-year-old).
 - Added `TRACKING.md` (every set, results, printable answer keys) and the generator scripts in `scripts/`. Linked the PDFs from the home page under "Printable".
 - Named Z/AA because online Set Y already existed. Built by Claude.
+
+## 2026-12-20 · Printable Little Garden A
+
+- Added a one-page printable sheet for the 2-year-old: `printable/Little_Garden_Set_A.pdf` (dotted paths, colour a sun and heart, count 1–3, sticker circles), its generator `scripts/garden_print.py`, a TRACKING.md row and a home-page link. Built by Claude.
