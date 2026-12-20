@@ -5,3 +5,9 @@
 - Added a 50-question Year 3 arithmetic worksheet by reusing the Set X template; linked it from the worksheet home page. Existing sets and marking behaviour are unchanged.
 - Verified every answer and per-position grading offset, question counts, grid alignment, homepage link, phone-width fit, and saving answers across reloads. `git diff --check` passed.
 - Built by Hermes CEO. Independent Codex CLI review: **APPROVE**.
+
+## 2026-12-20 · Printable Sapphire Z, AA and Football & Cricket P
+
+- Added three one-page A4 printable PDFs in `printable/`: Sapphire Z and AA (7-year-old, 44 questions each, column-method + and − for carrying/borrowing practice) and Football & Cricket P (5-year-old).
+- Added `TRACKING.md` (every set, results, printable answer keys) and the generator scripts in `scripts/`. Linked the PDFs from the home page under "Printable".
+- Named Z/AA because online Set Y already existed. Built by Claude.
