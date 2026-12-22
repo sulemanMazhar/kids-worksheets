@@ -25,3 +25,8 @@
 - Added `set-ab/`: 3-digit column + and − with a box per digit and a carry/borrow row that earns its own mark, plus ÷, ×, missing number and a 3×3 grid (51 marks). Built from `scripts/online_column_template.html` by `scripts/online_column_gen.py`; the PIN comes from an environment variable.
 - Home page now groups every sheet by child; Set AB links back to it. Existing sets are unchanged.
 - Tested at 360px with a dummy-PIN copy: full marks, missing carries, wrong PIN, retry, reload, every home link. GPT-6 Astra review found a stale finish time after reload; fixed in Set AB. Built by Hermes CEO.
+
+## 2026-12-22 · Online Sapphire Set AC (Year 4)
+
+- Added `set-ac/`, 52 marks, easy to medium Year 4, and a Year 4 group on the home page. The column template now handles 3- or 4-digit sums, and `scripts/online_column_gen.py` takes the set letter. `set-ab/` is unchanged.
+- Tested marking at 360px with dummy-PIN copies of AB and AC. Independent GPT-6 Astra review. Built by Hermes CEO.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Diamond Dash Sapphire Set __SET__</title>
-<meta name="claude:search" content="A one-page online maths worksheet for a seven-year-old, themed as a sapphire gem hunt. The child types answers to adding, taking away, times tables, sharing, missing-number and times-grid questions, then a grown-up enters a PIN to mark it with ticks, a score and time taken. Works like a printable worksheet that marks itself.">
+<meta name="claude:search" content="A one-page online maths worksheet for a primary school child, themed as a sapphire gem hunt. The child types answers to adding, taking away, times tables, sharing, missing-number and times-grid questions, then a grown-up enters a PIN to mark it with ticks, a score and time taken. Works like a printable worksheet that marks itself.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -30,7 +30,7 @@ header p{margin:4px 0 0;color:#cfe0ff}
 </style>
 <header><div class="hw">
 <svg width="64" height="56" viewBox="0 0 64 56" aria-hidden="true"><polygon points="14,2 50,2 62,18 32,54 2,18" fill="#3fa9ff" stroke="#fff" stroke-width="2.5"/><polygon points="14,2 24,18 32,2 40,18 50,2" fill="#8fd0ff"/><polyline points="2,18 62,18" stroke="#fff" stroke-width="2"/><polyline points="24,18 32,54 40,18" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
-<div><h1>Diamond Dash · Sapphire</h1><p>Set __SET__ · one sheet · show your carrying and borrowing</p><a class="home" href="../">← All worksheets</a></div>
+<div><h1>Diamond Dash · Sapphire</h1><p>__LEVEL__Set __SET__ · one sheet · show your carrying and borrowing</p><a class="home" href="../">← All worksheets</a></div>
 <div class="who"><label>Name<input id="nm" autocomplete="off"></label><label>Date<input id="dt" readonly></label></div>
 </div></header>
 
@@ -71,6 +71,9 @@ table.col{border-collapse:separate;border-spacing:4px;margin:auto;font-size:26px
 .wk.ok .box,.an.ok .box{border-color:var(--ok);background:light-dark(#e3f6ea,#0f3a24)}
 .wk.no .box,.an.no .box{border-color:var(--bad);background:light-dark(#fde8e8,#4a1414)}
 .ok .mk::after{content:"✓";color:var(--ok)}.no .mk::after{content:"✗";color:var(--bad)}
+.c4 td{width:40px}.c4 .box{width:40px}.c4 td.op{width:22px}.c4 td.end{width:58px}
+.c4 .wk .end{position:relative}.c4 .wk .fix{position:absolute;top:auto;right:0;bottom:100%}.col.c4{margin-top:12px}
+.rnd .qs{grid-template-columns:1fr}.rnd .q{font-size:18px}
 .tip{font-size:15px;color:var(--mut);margin:10px 0 0}
 </style>
 <section class="res" id="res"><div class="rc">
@@ -134,11 +137,11 @@ for(const s of D){
   }else if(s.k==="cadd"||s.k==="csub"){
     let qs="";
     for(let j=0;j<s.q.length;j+=2){
-      const [a,op,b]=s.q[j+1][0].split(" "),A=[...a.padStart(3," ")],B=[...b.padStart(3," ")],P=["hundreds","tens","ones"];
+      const [a,op,b]=s.q[j+1][0].split(" "),n=Math.max(a.length,b.length),C=[...Array(n).keys()],A=[...a.padStart(n," ")],B=[...b.padStart(n," ")],P=["thousands","hundreds","tens","ones"].slice(-n);
       const cell=(c,w)=>`<td><input class="box" id="a${id+(w?0:1)}_${c}" data-max="${w&&s.k==="csub"?2:1}" inputmode="numeric" autocomplete="off" aria-label="${a} ${op} ${b}, ${w?(s.k==="cadd"?"carry":"new top number"):"answer"}, ${P[c]}"></td>`;
       const end=n=>`<td class="end"><span class="mk"></span> <span class="fix" id="f${n}"></span></td>`;
-      KIND[id]={k:s.k,top:A};KIND[id+1]={k:"ans"};
-      qs+=`<table class="col"><tr class="wk" id="w${id}"><td class="op"></td>${[0,1,2].map(c=>s.k==="cadd"&&c===2?"<td></td>":cell(c,1)).join("")}${end(id)}</tr><tr><td class="op"></td>${A.map(x=>`<td>${x}</td>`).join("")}<td class="end"></td></tr><tr><td class="op">${op}</td>${B.map(x=>`<td>${x}</td>`).join("")}<td class="end"></td></tr><tr class="an" id="w${id+1}"><td class="op"></td>${[0,1,2].map(c=>cell(c,0)).join("")}${end(id+1)}</tr></table>`;
+      KIND[id]={k:s.k,top:A,C};KIND[id+1]={k:"ans",C};
+      qs+=`<table class="col c${n}"><tr class="wk" id="w${id}"><td class="op"></td>${C.map(c=>s.k==="cadd"&&c===n-1?"<td></td>":cell(c,1)).join("")}${end(id)}</tr><tr><td class="op"></td>${A.map(x=>`<td>${x}</td>`).join("")}<td class="end"></td></tr><tr><td class="op">${op}</td>${B.map(x=>`<td>${x}</td>`).join("")}<td class="end"></td></tr><tr class="an" id="w${id+1}"><td class="op"></td>${C.map(c=>cell(c,0)).join("")}${end(id+1)}</tr></table>`;
       id+=2;
     }
     const tip=s.k==="cadd"?"Start with the ones. When a column makes 10 or more, write the 1 you carry in the dashed box above the next column. One mark for carrying, one for the answer.":"Start with the ones. When you borrow, write the new top numbers in the dashed boxes. Leave a box empty if its number stays the same. One mark for borrowing, one for the answer.";
@@ -146,7 +149,7 @@ for(const s of D){
   }else{
     const qs=s.q.map(([q])=>{
       const box=`<input class="box" id="a${id}" inputmode="numeric" autocomplete="off" aria-label="${q}">`;
-      const body=s.k==="mis"?`<span class="tx" style="text-align:left">${q.replace("☐",box)}</span>`:`<span class="tx">${q} =</span>${box}`;
+      const body=s.k==="mis"?`<span class="tx" style="text-align:left">${q.replace("☐",box)}</span>`:`<span class="tx">${q}${s.k==="rnd"?"":" ="}</span>${box}`;
       return `<div class="q" id="w${id}">${body}<span class="mk"></span><span class="fix" id="f${id++}"></span></div>`}).join("");
     html+=`<section class="sec ${s.k}"><h2>${s.t}<small id="h${D.indexOf(s)}"></small></h2><div class="qs">${qs}</div></section>`;
   }
@@ -156,17 +159,22 @@ N=id;$("sheet").innerHTML=html;
 // value of a slot: one plain box, or a row of place-value boxes
 const val=i=>{
   if($("a"+i))return $("a"+i).value;
-  const K=KIND[i],v=[0,1,2].map(c=>$(`a${i}_${c}`)?.value??"");
+  const K=KIND[i],v=K.C.map(c=>$(`a${i}_${c}`)?.value??"");
   if(v.every(x=>x===""))return "";
-  if(K.k==="ans")return v[1]===""||v[2]===""?"x":v.join("");
-  if(K.k==="cadd")return String(+v[0]*10+ +v[1]);
-  const n=v.map((x,c)=>x===""?+K.top[c]:+x);return String(n[0]*10000+n[1]*100+n[2]);
+  if(K.k==="ans")return v.slice(1).includes("")?"x":v.join("");
+  if(K.k==="cadd")return String(v.slice(0,-1).reduce((s,x)=>s*10+ +x,0));
+  return String(v.reduce((s,x,c)=>s*100+(x===""?+K.top[c]:+x),0));
 };
-const shown=(i,a)=>KIND[i]?.k==="csub"?[Math.floor(a/10000),Math.floor(a/100)%100,a%100].join(" · "):KIND[i]?.k==="cadd"?[Math.floor(a/10)||"–",a%10||"–"].join(" · "):a;
+const shown=(i,a)=>{
+  const K=KIND[i];if(!K||K.k==="ans")return a;
+  const add=K.k==="cadd",base=add?10:100,out=[];
+  for(let c=add?1:0;c<K.C.length;c++){out.unshift(a%base||(add?"–":0));a=Math.floor(a/base)}
+  return out.join(" · ");
+};
 const prog=()=>{let n=0;for(let i=0;i<N;i++)if(val(i)!=="")n++;$("pg").textContent=S.marked?"Marked":`${n} of ${N} answered`};
 const boxes=[...document.querySelectorAll(".box")];
 boxes.forEach((b,i)=>{
-  b.addEventListener("input",()=>{b.value=b.value.replace(/\D/g,"").slice(0,+b.dataset.max||3);if(!S.t0)S.t0=Date.now();S.t1=0;S.v[b.id]=b.value;save();prog();snap()});
+  b.addEventListener("input",()=>{b.value=b.value.replace(/\D/g,"").slice(0,+b.dataset.max||4);if(!S.t0)S.t0=Date.now();S.t1=0;S.v[b.id]=b.value;save();prog();snap()});
   b.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();boxes[i+1]?.focus()}});
 });
 $("nm").addEventListener("input",e=>{S.nm=e.target.value;save();snap()});
