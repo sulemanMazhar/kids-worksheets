@@ -9,6 +9,7 @@ One row per set. Fill in the result once a sheet is marked.
 | Sapphire Y | 7-year-old | Online, self-marking (PIN) | 2026-12-18 | 50 questions, built by Hermes from the Set X template | [set-y](https://sulemanmazhar.github.io/kids-worksheets/set-y/) | |
 | Sapphire Z | 7-year-old | Printable PDF, 1 page | 2026-12-20 | Column + and − (carry/borrow), ×, ÷, missing number, 4×3 grid | [PDF](printable/Sapphire_Set_Z.pdf) | |
 | Sapphire AA | 7-year-old | Printable PDF, 1 page | 2026-12-20 | Same as Z, new numbers | [PDF](printable/Sapphire_Set_AA.pdf) | |
+| Sapphire AB | 7-year-old | Online, self-marking (PIN) | 2026-12-22 | Column + and − with 3-digit numbers, digit boxes and a marked carry/borrow row; ×, ÷, missing number, 3×3 grid (51 marks) | [set-ab](https://sulemanmazhar.github.io/kids-worksheets/set-ab/) | |
 | Football & Cricket P | 5-year-old | Printable PDF, 1 page | 2026-12-20 | Trace/write 4 words, count to 7, trace a sentence, draw | [PDF](printable/Football_Cricket_Set_P.pdf) | |
 | Football & Cricket Q | 5-year-old | Printable PDF, 1 page | 2026-12-20 | Trace/write 4 words, count to 8, trace a sentence, draw | [PDF](printable/Football_Cricket_Set_Q.pdf) | |
 | Little Garden A | 2-year-old (girl) | Printable PDF, 1 page | 2026-12-20 | Follow dotted paths, colour a sun and heart, count 1–3, sticker/finger-dot circles | [PDF](printable/Little_Garden_Set_A.pdf) | |
@@ -51,3 +52,4 @@ Online sets mark themselves with the PIN, so their answers aren't listed here.
 ## How sets are made
 - Printable: `python3 scripts/sapphire_print.py LETTER SEED out.pdf` and `python3 scripts/football_print.py LETTER out.pdf`, `python3 scripts/garden_print.py LETTER out.pdf` (ReportLab; Andika font from github.com/silnrsi/font-andika v6.200). Seeds used: Z = 2026122001, AA = 2026122002.
 - Online: `scripts/online_gen.py` with `scripts/online_template.html`.
+- Online with column + and −: `WORKSHEET_PIN=… python3 scripts/online_column_gen.py` with `scripts/online_column_template.html`. Keep the PIN out of the files.

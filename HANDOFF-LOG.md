@@ -19,3 +19,9 @@
 ## 2026-12-20 · Printable Football & Cricket Q
 
 - Added `printable/Football_Cricket_Set_Q.pdf` for the 5-year-old (words boot, cup, stump, throw; counting; "I won a cup."; drawing). `scripts/football_print.py` now holds each set's content in a SETS table and puts the count boxes under the pictures. TRACKING.md and home page updated. Built by Claude.
+
+## 2026-12-22 · Online Sapphire Set AB and home page by child
+
+- Added `set-ab/`: 3-digit column + and − with a box per digit and a carry/borrow row that earns its own mark, plus ÷, ×, missing number and a 3×3 grid (51 marks). Built from `scripts/online_column_template.html` by `scripts/online_column_gen.py`; the PIN comes from an environment variable.
+- Home page now groups every sheet by child; Set AB links back to it. Existing sets are unchanged.
+- Tested at 360px with a dummy-PIN copy: full marks, missing carries, wrong PIN, retry, reload, every home link. GPT-6 Astra review found a stale finish time after reload; fixed in Set AB. Built by Hermes CEO.
