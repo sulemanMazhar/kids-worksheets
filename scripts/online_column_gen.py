@@ -1,5 +1,5 @@
 """Online Sapphire worksheet with column-method + and − (digit boxes and a carry/borrow row).
-Usage: WORKSHEET_PIN=.... python3 scripts/online_column_gen.py AB|AC|AD|AE   (run from the repo root)
+Usage: WORKSHEET_PIN=.... python3 scripts/online_column_gen.py AB|AC|AD|AE|AF   (run from the repo root)
 Each column sum has two marks: the working row, then the answer.
 """
 import json, os, sys
@@ -90,6 +90,15 @@ SETS = {
         ("Rounding", "rnd", [("43 to nearest 10", 40), ("78 to nearest 10", 80), ("264 to nearest 100", 300), ("512 to nearest 100", 500)]),
         ("Fractions", "div", [("½ of 48", 24), ("¼ of 32", 8), ("⅓ of 21", 7), ("¾ of 12", 9)]),
         ("Missing number", "mis", [("☐ × 6 = 54", 9), ("7 × ☐ = 84", 12), ("72 ÷ ☐ = 8", 9), ("☐ ÷ 4 = 11", 44)]),
+    ]),
+    # Carrying practice after slips on 47 + 36 and 76 + 19 (both repeated last); harder × and ÷
+    "AF": dict(level="Year 3 · ", rows=[], cols=[], sections=[
+        ("Warm-up", "div", [("7 + 6", 13), ("6 + 9", 15), ("8 + 5", 13), ("9 + 7", 16), ("4 + 8", 12), ("8 + 7", 15)]),
+        add([(37, 26), (46, 27), (66, 19), (57, 36), (56, 29), (74, 18), (47, 36), (76, 19)]),
+        times([(13, 6), (18, 3), (17, 5), (24, 4), (14, 7), (16, 6), (15, 8), (12, 12)], "Tricky times"),
+        ("Three in a row", "div", [("3 × 4 × 6", 72), ("2 × 7 × 8", 112), ("5 × 3 × 9", 135), ("4 × 5 × 7", 140)]),
+        ("Tricky shares", "div", [("52 ÷ 4", 13), ("75 ÷ 5", 15), ("84 ÷ 6", 14), ("91 ÷ 7", 13), ("78 ÷ 3", 26), ("96 ÷ 4", 24), ("108 ÷ 9", 12), ("128 ÷ 8", 16)]),
+        ("Missing number", "mis", [("☐ × 6 = 84", 14), ("15 × ☐ = 90", 6), ("96 ÷ ☐ = 6", 16), ("☐ ÷ 7 = 12", 84)]),
     ]),
 }
 SET = SETS[LETTER]

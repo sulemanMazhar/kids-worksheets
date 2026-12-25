@@ -35,3 +35,8 @@
 
 - Added `set-ad/` (51 marks) and `set-ae/` (58 marks). Column sums are 2-digit only because 3-digit columns were too difficult. Template and existing sets unchanged.
 - Tested marking at 360px with dummy-PIN copies. GPT-6 Astra approved the first draft; the harder addition was added afterwards and checked by script only. Built by Hermes CEO.
+
+## 2026-12-25 · Online Sapphire Set AF
+
+- Added `set-af/` (46 marks): carrying practice after slips on 47 + 36 and 76 + 19, with harder × and ÷. Template and existing sets unchanged.
+- Tested marking at 360px with a dummy-PIN copy. Built by Hermes CEO.
