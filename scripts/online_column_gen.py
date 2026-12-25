@@ -1,5 +1,5 @@
 """Online Sapphire worksheet with column-method + and − (digit boxes and a carry/borrow row).
-Usage: WORKSHEET_PIN=.... python3 scripts/online_column_gen.py AB|AC   (run from the repo root)
+Usage: WORKSHEET_PIN=.... python3 scripts/online_column_gen.py AB|AC|AD|AE   (run from the repo root)
 Each column sum has two marks: the working row, then the answer.
 """
 import json, os, sys
@@ -67,6 +67,29 @@ SETS = {
                              ("2461 to nearest 100", 2500), ("5283 to nearest 1000", 5000), ("7614 to nearest 1000", 8000)]),
         ("Fractions", "div", [("½ of 90", 45), ("¼ of 24", 6), ("⅓ of 27", 9), ("⅕ of 35", 7), ("¾ of 20", 15), ("⅔ of 12", 8)]),
         ("Missing number", "mis", [("☐ × 9 = 108", 12), ("8 × ☐ = 56", 7), ("96 ÷ ☐ = 8", 12), ("☐ ÷ 7 = 6", 42)]),
+    ]),
+    # Year 3, 2-digit columns only (3-digit was too hard)
+    "AD": dict(level="Year 3 · ", rows=[3, 4, 8], cols=[2, 5, 9], sections=[
+        add([(38, 27), (47, 36), (59, 38), (28, 67), (49, 45), (76, 19)]),
+        sub([(42, 17), (53, 26), (74, 39), (80, 46)]),
+        times([(3, 6), (4, 7), (8, 3), (5, 9), (4, 8), (10, 6), (8, 5), (3, 9)]),
+        share([(24, 4), (35, 5), (18, 3), (32, 8), (90, 10), (16, 2)]),
+        ("Fractions", "div", [("½ of 16", 8), ("¼ of 20", 5), ("⅓ of 12", 4), ("½ of 30", 15)]),
+        ("Missing number", "mis", [("☐ × 4 = 20", 5), ("3 × ☐ = 24", 8), ("40 ÷ ☐ = 8", 5), ("☐ ÷ 5 = 6", 30)]),
+        grid([3, 4, 8], [2, 5, 9]),
+    ]),
+    # Year 4 topics, 2-digit columns only
+    "AE": dict(level="Year 4 · ", rows=[], cols=[], sections=[
+        add([(58, 37), (69, 28), (47, 49), (36, 58), (79, 18), (55, 37)]),
+        ("Add three numbers", "div", [("18 + 27 + 36", 81), ("29 + 15 + 48", 92), ("37 + 26 + 19", 82), ("24 + 38 + 29", 91)]),
+        sub([(62, 35), (83, 47), (95, 69), (70, 28)]),
+        times([(6, 7), (9, 3), (7, 8), (11, 7), (12, 4), (9, 6), (7, 7), (12, 8)], "Times tables"),
+        share([(48, 6), (63, 9), (42, 7), (55, 11), (36, 12), (81, 9)]),
+        times([(21, 4), (13, 3), (15, 5), (24, 3)], "Bigger times"),
+        ("Tens and hundreds", "div", [("34 × 10", 340), ("7 × 100", 700), ("60 ÷ 10", 6), ("500 ÷ 100", 5)]),
+        ("Rounding", "rnd", [("43 to nearest 10", 40), ("78 to nearest 10", 80), ("264 to nearest 100", 300), ("512 to nearest 100", 500)]),
+        ("Fractions", "div", [("½ of 48", 24), ("¼ of 32", 8), ("⅓ of 21", 7), ("¾ of 12", 9)]),
+        ("Missing number", "mis", [("☐ × 6 = 54", 9), ("7 × ☐ = 84", 12), ("72 ÷ ☐ = 8", 9), ("☐ ÷ 4 = 11", 44)]),
     ]),
 }
 SET = SETS[LETTER]

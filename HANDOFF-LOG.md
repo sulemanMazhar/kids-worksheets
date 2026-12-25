@@ -30,3 +30,8 @@
 
 - Added `set-ac/`, 52 marks, easy to medium Year 4, and a Year 4 group on the home page. The column template now handles 3- or 4-digit sums, and `scripts/online_column_gen.py` takes the set letter. `set-ab/` is unchanged.
 - Tested marking at 360px with dummy-PIN copies of AB and AC. Independent GPT-6 Astra review. Built by Hermes CEO.
+
+## 2026-12-25 · Online Sapphire Sets AD (Year 3) and AE (Year 4)
+
+- Added `set-ad/` (51 marks) and `set-ae/` (58 marks). Column sums are 2-digit only because 3-digit columns were too difficult. Template and existing sets unchanged.
+- Tested marking at 360px with dummy-PIN copies. GPT-6 Astra approved the first draft; the harder addition was added afterwards and checked by script only. Built by Hermes CEO.
