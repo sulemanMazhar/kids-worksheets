@@ -118,6 +118,7 @@ dialog h3{margin:0 0 6px;font-size:22px}
 <div class="row"><button type="button" class="alt" id="cx">Back</button><button class="go" type="submit">Mark it</button></div>
 </form></dialog>
 
+<script src="../results.js"></script>
 <script>
 {
 const D=[{"t": "Add", "k": "div", "q": [["68 + 27", 482], ["49 + 34", 367], ["57 + 28", 266], ["39 + 48", 165], ["75 + 16", 890], ["26 + 67", 789]]}, {"t": "Add three numbers", "k": "div", "q": [["28 + 17 + 39", 677], ["36 + 25 + 18", 569], ["19 + 47 + 26", 652], ["45 + 29 + 17", 548]]}, {"t": "Take away", "k": "div", "q": [["72 − 45", 826], ["84 − 58", 928], ["93 − 36", 650], ["60 − 23", 733], ["71 − 19", 439], ["96 − 48", 538]]}, {"t": "Bigger times", "k": "mul", "q": [["27 × 3", 262], ["34 × 4", 420], ["16 × 7", 1084], ["45 × 6", 348], ["52 × 5", 902], ["38 × 2", 615], ["29 × 4", 552], ["63 × 3", 522]]}, {"t": "Bigger shares", "k": "div", "q": [["96 ÷ 6", 73], ["119 ÷ 7", 968], ["135 ÷ 5", 875], ["144 ÷ 8", 763], ["126 ÷ 9", 829], ["92 ÷ 4", 735]]}, {"t": "Tens and hundreds", "k": "div", "q": [["58 × 10", 1065], ["23 × 100", 2888], ["470 ÷ 10", 738], ["3600 ÷ 100", 830]]}, {"t": "Rounding", "k": "rnd", "q": [["67 to nearest 10", 967], ["345 to nearest 10", 353], ["451 to nearest 100", 606], ["849 to nearest 100", 1009]]}, {"t": "Fractions", "k": "div", "q": [["¼ of 64", 674], ["⅓ of 54", 779], ["⅕ of 65", 772], ["¾ of 36", 683]]}, {"t": "Missing number", "k": "mis", "q": [["☐ + 38 = 91", 1018], ["75 − ☐ = 29", 908], ["☐ × 7 = 91", 360], ["12 × ☐ = 132", 255], ["108 ÷ ☐ = 9", 565], ["☐ ÷ 8 = 12", 546]]}],CHECK=1150641037,ROWS=[],COLS=[],KEY="dd-sapphire-AH";
@@ -191,6 +192,7 @@ function mark(){
   $("ss").innerHTML=per.map(x=>`<span>${x}</span>`).join("");
   $("res").classList.add("on");$("sheet").classList.toggle("show",S.show);
   ["retry","fresh"].forEach(x=>$(x).hidden=false);$("done").hidden=true;
+  window.DD?.save("AH",S,D,a,val,shown);
     prog();window.scrollTo({top:0,behavior:"smooth"});
 }
 function unmark(){

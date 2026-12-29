@@ -118,6 +118,7 @@ dialog h3{margin:0 0 6px;font-size:22px}
 <div class="row"><button type="button" class="alt" id="cx">Back</button><button class="go" type="submit">Mark it</button></div>
 </form></dialog>
 
+<script src="../results.js"></script>
 <script>
 {
 const D=[{"t": "Add", "k": "cadd", "q": [["58 + 37 working", 388], ["58 + 37", 379], ["69 + 28 working", 182], ["69 + 28", 175], ["47 + 49 working", 800], ["47 + 49", 792], ["36 + 58 working", 594], ["36 + 58", 584], ["79 + 18 working", 561], ["79 + 18", 554], ["55 + 37 working", 800], ["55 + 37", 994]]}, {"t": "Add three numbers", "k": "div", "q": [["18 + 27 + 36", 674], ["29 + 15 + 48", 788], ["37 + 26 + 19", 469], ["24 + 38 + 29", 581]]}, {"t": "Take away", "k": "csub", "q": [["62 − 35 working", 693], ["62 − 35", 311], ["83 − 47 working", 1685], ["83 − 47", 114], ["95 − 69 working", 1457], ["95 − 69", 565], ["70 − 28 working", 1046], ["70 − 28", 375]]}, {"t": "Times tables", "k": "mul", "q": [["6 × 7", 99], ["9 × 3", 978], ["7 × 8", 904], ["11 × 7", 822], ["12 × 4", 863], ["9 × 6", 766], ["7 × 7", 534], ["12 × 8", 684]]}, {"t": "Share", "k": "div", "q": [["48 ÷ 6", 699], ["63 ÷ 9", 801], ["42 ÷ 7", 903], ["55 ÷ 11", 8], ["36 ÷ 12", 109], ["81 ÷ 9", 218]]}, {"t": "Bigger times", "k": "mul", "q": [["21 × 4", 742], ["13 × 3", 800], ["15 × 5", 834], ["24 × 3", 728]]}, {"t": "Tens and hundreds", "k": "div", "q": [["34 × 10", 1305], ["7 × 100", 1562], ["60 ÷ 10", 353], ["500 ÷ 100", 249]]}, {"t": "Rounding", "k": "rnd", "q": [["43 to nearest 10", 593], ["78 to nearest 10", 530], ["264 to nearest 100", 1232], ["512 to nearest 100", 1329]]}, {"t": "Fractions", "k": "div", "q": [["½ of 48", 626], ["¼ of 32", 713], ["⅓ of 21", 403], ["¾ of 12", 508]]}, {"t": "Missing number", "k": "mis", "q": [["☐ × 6 = 54", 26], ["7 × ☐ = 84", 132], ["72 ÷ ☐ = 8", 817], ["☐ ÷ 4 = 11", 955]]}],CHECK=1150641037,ROWS=[],COLS=[],KEY="dd-sapphire-AE";
@@ -191,6 +192,7 @@ function mark(){
   $("ss").innerHTML=per.map(x=>`<span>${x}</span>`).join("");
   $("res").classList.add("on");$("sheet").classList.toggle("show",S.show);
   ["retry","fresh"].forEach(x=>$(x).hidden=false);$("done").hidden=true;
+  window.DD?.save("AE",S,D,a,val,shown);
     prog();window.scrollTo({top:0,behavior:"smooth"});
 }
 function unmark(){

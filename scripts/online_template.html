@@ -103,6 +103,7 @@ dialog h3{margin:0 0 6px;font-size:22px}
 <div class="row"><button type="button" class="alt" id="cx">Back</button><button class="go" type="submit">Mark it</button></div>
 </form></dialog>
 
+<script src="../results.js"></script>
 <script>
 {
 const D=__DATA__,CHECK=__CHECK__,ROWS=__ROWS__,COLS=__COLS__,KEY="dd-sapphire-__SET__";
@@ -149,6 +150,7 @@ function mark(){
   $("ss").innerHTML=per.map(x=>`<span>${x}</span>`).join("");
   $("res").classList.add("on");$("sheet").classList.toggle("show",S.show);
   ["retry","fresh"].forEach(x=>$(x).hidden=false);$("done").hidden=true;
+  window.DD?.save("__SET__",S,D,a,i=>$("a"+i).value);
     prog();window.scrollTo({top:0,behavior:"smooth"});
 }
 function unmark(){

@@ -45,3 +45,8 @@
 
 - Added `set-ag/` (44 marks) and `set-ah/` (48 marks) with no column layout, as requested. The template heading line is now set per sheet; existing sets are unchanged.
 - Tested marking at 360px with dummy-PIN copies. Built by Hermes CEO.
+
+## 2026-12-29 · Results capture
+
+- `results.js` saves every marked online sheet in this browser's localStorage (`dd-results`): score, time, topic totals and wrong answers. `results/` shows weak spots from first tries and shares results as text. No server, and no results are stored in this repo.
+- All ten online sets and both templates call `DD.save` when marked. Questions, marking and saved answers are unchanged. Built by Hermes CEO.

@@ -115,6 +115,7 @@ dialog h3{margin:0 0 6px;font-size:22px}
 <div class="row"><button type="button" class="alt" id="cx">Back</button><button class="go" type="submit">Mark it</button></div>
 </form></dialog>
 
+<script src="../results.js"></script>
 <script>
 {
 const D=[{"t": "Add", "k": "cadd", "q": [["427 + 316 working", 388], ["427 + 316", 1027], ["582 + 254 working", 191], ["582 + 254", 914], ["276 + 158 working", 810], ["276 + 158", 1130], ["489 + 46 working", 604], ["489 + 46", 1025], ["195 + 607 working", 571], ["195 + 607", 1259], ["367 + 285 working", 810], ["367 + 285", 1554]]}, {"t": "Take away", "k": "csub", "q": [["652 − 328 working", 61005], ["652 − 328", 1020], ["735 − 482 working", 61692], ["735 − 482", 743], ["532 − 178 working", 41393], ["532 − 178", 638], ["402 − 157 working", 31884], ["402 − 157", 323], ["500 − 236 working", 41552], ["500 − 236", 803], ["810 − 364 working", 71446], ["810 − 364", 779]]}, {"t": "Share", "k": "div", "q": [["84 ÷ 12", 64], ["72 ÷ 9", 959], ["49 ÷ 7", 855], ["66 ÷ 6", 756], ["96 ÷ 12", 823], ["56 ÷ 8", 719]]}, {"t": "Times", "k": "mul", "q": [["7 × 12", 569], ["8 × 6", 636], ["9 × 7", 754], ["11 × 12", 926], ["4 × 9", 933], ["6 × 6", 39], ["12 × 5", 166], ["8 × 9", 281]]}, {"t": "Missing number", "k": "mis", "q": [["☐ × 7 = 63", 667], ["12 × ☐ = 60", 766], ["54 ÷ ☐ = 6", 768], ["☐ ÷ 8 = 6", 704]]}, {"t": "Times grid", "k": "grid", "q": [["4 × 3", 977], ["4 × 6", 886], ["4 × 8", 379], ["7 × 3", 265], ["7 × 6", 595], ["7 × 8", 506], ["12 × 3", 968], ["12 × 6", 901], ["12 × 8", 698]]}],CHECK=1150641037,ROWS=[4, 7, 12],COLS=[3, 6, 8],KEY="dd-sapphire-AB";
@@ -183,6 +184,7 @@ function mark(){
   $("ss").innerHTML=per.map(x=>`<span>${x}</span>`).join("");
   $("res").classList.add("on");$("sheet").classList.toggle("show",S.show);
   ["retry","fresh"].forEach(x=>$(x).hidden=false);$("done").hidden=true;
+  window.DD?.save("AB",S,D,a,val,shown);
     prog();window.scrollTo({top:0,behavior:"smooth"});
 }
 function unmark(){

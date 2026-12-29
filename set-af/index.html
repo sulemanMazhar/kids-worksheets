@@ -118,6 +118,7 @@ dialog h3{margin:0 0 6px;font-size:22px}
 <div class="row"><button type="button" class="alt" id="cx">Back</button><button class="go" type="submit">Mark it</button></div>
 </form></dialog>
 
+<script src="../results.js"></script>
 <script>
 {
 const D=[{"t": "Warm-up", "k": "div", "q": [["7 + 6", 400], ["6 + 9", 299], ["8 + 5", 194], ["9 + 7", 94], ["4 + 8", 811], ["8 + 7", 711]]}, {"t": "Add", "k": "cadd", "q": [["37 + 26 working", 594], ["37 + 26", 553], ["46 + 27 working", 561], ["46 + 27", 530], ["66 + 19 working", 800], ["66 + 19", 987], ["57 + 36 working", 594], ["57 + 36", 789], ["56 + 29 working", 388], ["56 + 29", 575], ["74 + 18 working", 182], ["74 + 18", 376], ["47 + 36 working", 973], ["47 + 36", 161], ["76 + 19 working", 643], ["76 + 19", 634]]}, {"t": "Tricky times", "k": "mul", "q": [["13 × 6", 514], ["18 × 3", 387], ["17 × 5", 142], ["24 × 4", 1047], ["14 × 7", 946], ["16 × 6", 841], ["15 × 8", 935], ["12 × 12", 856]]}, {"t": "Three in a row", "k": "div", "q": [["3 × 4 × 6", 557], ["2 × 7 × 8", 700], ["5 × 3 × 9", 826], ["4 × 5 × 7", 934]]}, {"t": "Tricky shares", "k": "div", "q": [["52 ÷ 4", 910], ["75 ÷ 5", 18], ["84 ÷ 6", 120], ["91 ÷ 7", 222], ["78 ÷ 3", 684], ["96 ÷ 4", 785], ["108 ÷ 9", 771], ["128 ÷ 8", 672]]}, {"t": "Missing number", "k": "mis", "q": [["☐ × 6 = 84", 979], ["15 × ☐ = 90", 868], ["96 ÷ ☐ = 6", 363], ["☐ ÷ 7 = 12", 328]]}],CHECK=1150641037,ROWS=[],COLS=[],KEY="dd-sapphire-AF";
@@ -191,6 +192,7 @@ function mark(){
   $("ss").innerHTML=per.map(x=>`<span>${x}</span>`).join("");
   $("res").classList.add("on");$("sheet").classList.toggle("show",S.show);
   ["retry","fresh"].forEach(x=>$(x).hidden=false);$("done").hidden=true;
+  window.DD?.save("AF",S,D,a,val,shown);
     prog();window.scrollTo({top:0,behavior:"smooth"});
 }
 function unmark(){

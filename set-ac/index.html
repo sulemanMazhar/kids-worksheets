@@ -118,6 +118,7 @@ dialog h3{margin:0 0 6px;font-size:22px}
 <div class="row"><button type="button" class="alt" id="cx">Back</button><button class="go" type="submit">Mark it</button></div>
 </form></dialog>
 
+<script src="../results.js"></script>
 <script>
 {
 const D=[{"t": "Add", "k": "cadd", "q": [["1426 + 2357 working", 388], ["1426 + 2357", 4067], ["3582 + 1264 working", 191], ["3582 + 1264", 4924], ["2648 + 1875 working", 910], ["2648 + 1875", 5219], ["4096 + 938 working", 704], ["4096 + 938", 5524]]}, {"t": "Take away", "k": "csub", "q": [["3864 − 1427 working", 3081074], ["3864 − 1427", 2894], ["5728 − 2465 working", 5062007], ["5728 − 2465", 4165], ["6342 − 1587 working", 5121905], ["6342 − 1587", 5451], ["4003 − 1256 working", 3091300], ["4003 − 1256", 3237]]}, {"t": "Times tables", "k": "mul", "q": [["7 × 8", 237], ["12 × 6", 356], ["9 × 9", 1053], ["11 × 12", 210], ["6 × 7", 684], ["8 × 12", 635], ["9 × 4", 472], ["12 × 12", 477]]}, {"t": "Share", "k": "div", "q": [["96 ÷ 8", 69], ["63 ÷ 7", 960], ["84 ÷ 4", 869], ["69 ÷ 3", 768], ["132 ÷ 12", 826], ["72 ÷ 6", 724]]}, {"t": "Bigger times", "k": "mul", "q": [["23 × 3", 554], ["14 × 6", 672], ["32 × 4", 819], ["45 × 3", 929], ["26 × 5", 1027], ["120 × 4", 483]]}, {"t": "Rounding", "k": "rnd", "q": [["347 to nearest 10", 456], ["682 to nearest 10", 889], ["738 to nearest 100", 1358], ["2461 to nearest 100", 3261], ["5283 to nearest 1000", 5759], ["7614 to nearest 1000", 8656]]}, {"t": "Fractions", "k": "div", "q": [["½ of 90", 1010], ["¼ of 24", 868], ["⅓ of 27", 356], ["⅕ of 35", 251], ["¾ of 20", 568], ["⅔ of 12", 458]]}, {"t": "Missing number", "k": "mis", "q": [["☐ × 9 = 108", 944], ["8 × ☐ = 56", 836], ["96 ÷ ☐ = 8", 614], ["☐ ÷ 7 = 6", 747]]}],CHECK=1150641037,ROWS=[],COLS=[],KEY="dd-sapphire-AC";
@@ -191,6 +192,7 @@ function mark(){
   $("ss").innerHTML=per.map(x=>`<span>${x}</span>`).join("");
   $("res").classList.add("on");$("sheet").classList.toggle("show",S.show);
   ["retry","fresh"].forEach(x=>$(x).hidden=false);$("done").hidden=true;
+  window.DD?.save("AC",S,D,a,val,shown);
     prog();window.scrollTo({top:0,behavior:"smooth"});
 }
 function unmark(){
