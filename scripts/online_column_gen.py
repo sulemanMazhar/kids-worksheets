@@ -1,5 +1,5 @@
 """Online Sapphire worksheet with column-method + and − (digit boxes and a carry/borrow row).
-Usage: WORKSHEET_PIN=.... python3 scripts/online_column_gen.py AB|AC|AD|AE|AF   (run from the repo root)
+Usage: WORKSHEET_PIN=.... python3 scripts/online_column_gen.py AB|AC|AD|AE|AF|AG|AH   (run from the repo root)
 Each column sum has two marks: the working row, then the answer.
 """
 import json, os, sys
@@ -44,6 +44,9 @@ def add(pairs): return ("Add", "cadd", column(pairs, "+", carries, lambda a, b: 
 def sub(pairs): return ("Take away", "csub", column(pairs, "−", borrows, lambda a, b: a - b))
 def share(pairs): return ("Share", "div", [(f"{a} ÷ {b}", a // b) for a, b in pairs])
 def times(pairs, title="Times"): return (title, "mul", [(f"{a} × {b}", a * b) for a, b in pairs])
+def line(title, pairs, op):
+    """+ or − written on one line, no column layout"""
+    return (title, "div", [(f"{a} {op} {b}", a + b if op == "+" else a - b) for a, b in pairs])
 def grid(rows, cols): return ("Times grid", "grid", [(f"{r} × {c}", r * c) for r in rows for c in cols])
 
 
@@ -100,6 +103,28 @@ SETS = {
         ("Tricky shares", "div", [("52 ÷ 4", 13), ("75 ÷ 5", 15), ("84 ÷ 6", 14), ("91 ÷ 7", 13), ("78 ÷ 3", 26), ("96 ÷ 4", 24), ("108 ÷ 9", 12), ("128 ÷ 8", 16)]),
         ("Missing number", "mis", [("☐ × 6 = 84", 14), ("15 × ☐ = 90", 6), ("96 ÷ ☐ = 6", 16), ("☐ ÷ 7 = 12", 84)]),
     ]),
+    # Year 3, no column layout; same level as AF
+    "AG": dict(level="Year 3 · ", tag="take your time", rows=[], cols=[], sections=[
+        line("Add", [(48, 27), (36, 47), (29, 56), (67, 25), (58, 36), (19, 73), (45, 39), (76, 17)], "+"),
+        line("Take away", [(63, 28), (52, 37), (81, 44), (74, 58), (90, 35), (65, 19)], "−"),
+        times([(14, 6), (17, 4), (13, 7), (19, 3), (16, 5), (23, 4), (18, 6), (15, 7)], "Tricky times"),
+        ("Three in a row", "div", [("2 × 6 × 9", 108), ("5 × 4 × 8", 160), ("3 × 3 × 7", 63), ("2 × 8 × 6", 96)]),
+        ("Tricky shares", "div", [("56 ÷ 4", 14), ("85 ÷ 5", 17), ("78 ÷ 6", 13), ("98 ÷ 7", 14), ("81 ÷ 3", 27), ("92 ÷ 4", 23), ("104 ÷ 8", 13), ("117 ÷ 9", 13)]),
+        ("Fractions", "div", [("½ of 38", 19), ("¼ of 52", 13), ("⅓ of 45", 15), ("¾ of 24", 18)]),
+        ("Missing number", "mis", [("☐ + 27 = 64", 37), ("82 − ☐ = 46", 36), ("☐ × 5 = 85", 17), ("14 × ☐ = 98", 7), ("84 ÷ ☐ = 6", 14), ("☐ ÷ 6 = 13", 78)]),
+    ]),
+    # Year 4 topics, no column layout
+    "AH": dict(level="Year 4 · ", tag="take your time", rows=[], cols=[], sections=[
+        line("Add", [(68, 27), (49, 34), (57, 28), (39, 48), (75, 16), (26, 67)], "+"),
+        ("Add three numbers", "div", [("28 + 17 + 39", 84), ("36 + 25 + 18", 79), ("19 + 47 + 26", 92), ("45 + 29 + 17", 91)]),
+        line("Take away", [(72, 45), (84, 58), (93, 36), (60, 23), (71, 19), (96, 48)], "−"),
+        times([(27, 3), (34, 4), (16, 7), (45, 6), (52, 5), (38, 2), (29, 4), (63, 3)], "Bigger times"),
+        ("Bigger shares", "div", [("96 ÷ 6", 16), ("119 ÷ 7", 17), ("135 ÷ 5", 27), ("144 ÷ 8", 18), ("126 ÷ 9", 14), ("92 ÷ 4", 23)]),
+        ("Tens and hundreds", "div", [("58 × 10", 580), ("23 × 100", 2300), ("470 ÷ 10", 47), ("3600 ÷ 100", 36)]),
+        ("Rounding", "rnd", [("67 to nearest 10", 70), ("345 to nearest 10", 350), ("451 to nearest 100", 500), ("849 to nearest 100", 800)]),
+        ("Fractions", "div", [("¼ of 64", 16), ("⅓ of 54", 18), ("⅕ of 65", 13), ("¾ of 36", 27)]),
+        ("Missing number", "mis", [("☐ + 38 = 91", 53), ("75 − ☐ = 29", 46), ("☐ × 7 = 91", 13), ("12 × ☐ = 132", 11), ("108 ÷ ☐ = 9", 12), ("☐ ÷ 8 = 12", 96)]),
+    ]),
 }
 SET = SETS[LETTER]
 data, i = [], 0
@@ -111,7 +136,8 @@ for title, kind, items in SET["sections"]:
 
 html = Path("scripts/online_column_template.html").read_text(encoding="utf-8")
 for k, v in {"__DATA__": json.dumps(data, ensure_ascii=False), "__CHECK__": str(fnv(PIN + ":check")),
-             "__ROWS__": json.dumps(SET["rows"]), "__COLS__": json.dumps(SET["cols"]), "__SET__": LETTER, "__LEVEL__": SET["level"]}.items():
+             "__ROWS__": json.dumps(SET["rows"]), "__COLS__": json.dumps(SET["cols"]), "__SET__": LETTER, "__LEVEL__": SET["level"],
+             "__TAG__": SET.get("tag", "show your carrying and borrowing")}.items():
     html = html.replace(k, v)
 out = Path(f"set-{LETTER.lower()}/index.html"); out.parent.mkdir(exist_ok=True)
 out.write_text(html, encoding="utf-8")

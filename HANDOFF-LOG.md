@@ -40,3 +40,8 @@
 
 - Added `set-af/` (46 marks): carrying practice after slips on 47 + 36 and 76 + 19, with harder × and ÷. Template and existing sets unchanged.
 - Tested marking at 360px with a dummy-PIN copy. Built by Hermes CEO.
+
+## 2026-12-29 · Online Sapphire Sets AG (Year 3) and AH (Year 4)
+
+- Added `set-ag/` (44 marks) and `set-ah/` (48 marks) with no column layout, as requested. The template heading line is now set per sheet; existing sets are unchanged.
+- Tested marking at 360px with dummy-PIN copies. Built by Hermes CEO.
