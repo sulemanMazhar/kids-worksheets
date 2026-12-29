@@ -50,3 +50,4 @@
 
 - `results.js` saves every marked online sheet in this browser's localStorage (`dd-results`): score, time, topic totals and wrong answers. `results/` shows weak spots from first tries and shares results as text. No server, and no results are stored in this repo.
 - All ten online sets and both templates call `DD.save` when marked. Questions, marking and saved answers are unchanged. Built by Hermes CEO.
+- Each result is also posted to a private Google Form (write-only, no key, no name). Unsent results retry on the next visit. Local copies of the site do not post.
